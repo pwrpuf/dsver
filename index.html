@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Хаан Сарахайдаан — Погружение в образ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* для атмосферы, текст можно копировать если нужно, но курсор особый */
+        }
+
+        body {
+            background-color: #050000;
+            font-family: 'Montserrat', sans-serif;
+            color: #d9c8b2;
+            line-height: 1.5;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b0000;
+            border-radius: 3px;
+        }
+
+        /* Фоновые слои (туман, облака) */
+        .bg-mist {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 20% 40%, rgba(30,0,0,0.6) 0%, #000 90%);
+        }
+
+        .mist-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(90deg, rgba(80,20,20,0.08) 0px, rgba(80,20,20,0.08) 2px, transparent 2px, transparent 8px);
+            opacity: 0.4;
+            animation: drift 60s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .mist-layer2 {
+            animation: drift 90s linear infinite reverse;
+            opacity: 0.25;
+            background: repeating-radial-gradient(circle at 30% 40%, rgba(100,30,20,0.1) 0px, rgba(100,30,20,0.1) 1px, transparent 1px, transparent 12px);
+        }
+
+        @keyframes drift {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-25%) translateY(-10%); }
+        }
+
+        /* Контейнер контента */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero секция */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .raven-container {
+            margin-bottom: 2rem;
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .raven-svg {
+            width: 100%;
+            filter: drop-shadow(0 0 15px rgba(180, 0, 0, 0.6));
+            animation: ravenFloat 3s ease-in-out infinite, ravenAppear 1.5s ease-out;
+        }
+
+        @keyframes ravenFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        @keyframes ravenAppear {
+            0% { opacity: 0; transform: scale(0.8) translateY(40px); filter: blur(4px);}
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0);}
+        }
+
+        .shaman-transform {
+            margin-top: -30px;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            color: #b03a3a;
+            text-transform: uppercase;
+            font-weight: 300;
+            animation: fadeInUp 1.8s ease;
+        }
+
+        .title-giant {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 12vw, 6rem);
+            font-weight: 700;
+            color: #c02a2a;
+            text-shadow: 0 0 20px rgba(150,0,0,0.8), 0 0 5px #2a0000;
+            letter-spacing: 8px;
+            margin: 0.5rem 0;
+            animation: flicker 3s infinite;
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            border-top: 1px solid #5a1e1e;
+            display: inline-block;
+            padding-top: 1rem;
+            font-weight: 300;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px #a00; }
+            92% { opacity: 0.92; text-shadow: 0 0 8px #a00; }
+            96% { opacity: 0.98; text-shadow: 0 0 18px #c00; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* секции */
+        section {
+            margin: 7rem 0;
+            animation: fadeInUp 1s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            border-left: 4px solid #a12222;
+            padding-left: 1.5rem;
+            margin-bottom: 3rem;
+            color: #e0c8a0;
+        }
+
+        .etymology {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: rgba(10, 2, 2, 0.75);
+            backdrop-filter: blur(4px);
+            border: 1px solid #471c1c;
+            padding: 2rem;
+            flex: 1;
+            min-width: 240px;
+            border-radius: 24px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .card:hover {
+            border-color: #a52a2a;
+            box-shadow: 0 0 20px rgba(180,0,0,0.3);
+            transform: translateY(-5px);
+        }
+
+        .word {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #c55a5a;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* три колонки переводов */
+        .translations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .trans-card {
+            background: #0c0303cc;
+            border: 1px solid #3c1a1a;
+            border-radius: 28px;
+            padding: 1.5rem;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .lang-badge {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            background: #2a0a0a;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin: 1rem 0;
+            color: #eeddbb;
+        }
+
+        .analysis-note {
+            border-top: 1px dashed #982525;
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            font-size: 0.85rem;
+            color: #b77b6b;
+            transition: 0.2s;
+        }
+
+        .trans-card:hover .analysis-note {
+            color: #e6b8a2;
+            background: #1f0a0a50;
+            padding-left: 8px;
+        }
+
+        /* вывод */
+        .conclusion {
+            background: linear-gradient(145deg, #0b0303, #010000);
+            border: 1px solid #6f2a2a;
+            padding: 2.5rem;
+            border-radius: 48px;
+            margin-top: 4rem;
+        }
+
+        .conclusion p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* интерактив для подсказок */
+        .tooltip-trigger {
+            border-bottom: 1px dashed #ad4646;
+            cursor: help;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tooltip-trigger:hover {
+            color: #ff8a6f;
+            text-shadow: 0 0 2px red;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* Адаптив */
+        @media (max-width: 800px) {
+            .container { padding: 1rem; }
+            .section-title { font-size: 1.8rem; }
+            .translations-grid { gap: 1rem; }
+        }
+
+        /* эффект для курсора */
+        .cursor-trail {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 1px solid rgba(200, 40, 40, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: 0.05s linear;
+            z-index: 9999;
+            backdrop-filter: blur(1px);
+        }
+
+        /* анимация появления */
+        .fade-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-mist">
+        <div class="mist-layer"></div>
+        <div class="mist-layer mist-layer2"></div>
+    </div>
+    <div class="cursor-trail"></div>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="raven-container">
+                <svg class="raven-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30,40 L20,30 L25,20 L35,18 L45,22 L50,30 L48,42 L38,48 L28,46 L30,40Z" fill="#1e1010" stroke="#5a1e1e" stroke-width="1.5"/>
+                    <path d="M48,32 L58,24 L68,28 L66,38 L58,40 L50,38 L48,32Z" fill="#2e1818" stroke="#761c1c"/>
+                    <circle cx="35" cy="32" r="2.5" fill="#a00"/>
+                    <path d="M58,54 L70,48 L82,52 L78,64 L66,66 L58,62 Z" fill="#1c0c0c" stroke="#8b2c2c"/>
+                    <path d="M72,58 L80,56 L84,64 L76,66 L72,62 Z" fill="#320c0c"/>
+                    <ellipse cx="45" cy="44" rx="5" ry="3" fill="#3a1212"/>
+                </svg>
+            </div>
+            <div class="shaman-transform">✧ превращение ✧</div>
+            <div class="title-giant">ХААН САРАХАЙДААН</div>
+            <div class="sub">удаганка рода абасы • кровь и растопыренные пальцы</div>
+            <div style="margin-top: 3rem; font-size: 0.8rem; letter-spacing: 2px;">▼ проклятый ветер скролла ▼</div>
+        </div>
+
+        <!-- Кто она? -->
+        <section class="fade-scroll">
+            <h2 class="section-title">𐀔 Кто она? 𐀔</h2>
+            <div class="etymology">
+                <div class="card">
+                    <div class="word">ХААН</div>
+                    <p style="margin-top: 1rem;">«Кровь», «кровавая». Символ сущности нижнего мира, неистовой силы. В якутской традиции — связь с ритуалом и жертвенностью.</p>
+                </div>
+                <div class="card">
+                    <div class="word">САРАХАЙДААН</div>
+                    <p style="margin-top: 1rem;">От <strong>«сараҥнаа»</strong> — растопырить пальцы, раскрыть когти. Образ хищного расправления, готовности к схватке, колдовскому жесту.</p>
+                </div>
+                <div class="card">
+                    <div class="word">РОД АБАСЫ</div>
+                    <p>Духи зла, демоны нижнего мира. Хаан Сарахайдаан — их удаганка, владычица чёрной крови и ледяного тумана.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Трансформации переводов -->
+        <section class="fade-scroll">
+            <h2 class="section-title">𐀔 Трансформации: якутский ↔ русский ↔ французский 𐀔</h2>
+            <div class="translations-grid">
+                <!-- 1. Прибытие -->
+                <div class="trans-card">
+                    <div class="lang-badge">🍂 Якутский (оригинал)</div>
+                    <div class="quote">«Тус хотуттан Хара маҥаас суор хааҕырҕаабытынан, «Хаан-хаан» диэбитинэн, Халаахтыы көтөн күпсүйэн кэлэн»</div>
+                    <div class="lang-badge" style="background:#361010">🇷🇺 Русский</div>
+                    <div class="quote">«Шумя крылами сильными, быстрыми, Прилетел, закружил Ворон белоголовый С северной стороны»</div>
+                    <div class="lang-badge" style="background:#361010">🇫🇷 Français</div>
+                    <div class="quote">«Un corbeau ayant une tache blanche sur la tête Arriva du Nord en un clin d'œil, Croassant «du sang», «du sang», Produisant un sifflement violent, Fendant l'air de ses ailes.»</div>
+                    <div class="analysis-note"><span class="tooltip-trigger" title="Конкретизация: 'белоголовый' -> 'ayant une tache blanche sur la tête'">✦ Конкретизация</span> · <span class="tooltip-trigger" title="Добавления 'en un clin d'œil', 'fendant l'air' для динамики">✦ Амплификация</span><br>Образ усилен мгновенностью и рассеканием воздуха. Ворон становится более вещественным.</div>
+                </div>
+                <!-- 2. Облако и превращение -->
+                <div class="trans-card">
+                    <div class="lang-badge">🍂 Якутский</div>
+                    <div class="quote">«Хаардаах-самыырдаах Хара былыт үрдүгэр»</div>
+                    <div class="lang-badge">🇷🇺 Русский</div>
+                    <div class="quote">«На тучу черную опустился, Удаганкою обернулся — Шаманкою великою Хаан Сарахайдаан»</div>
+                    <div class="lang-badge">🇫🇷 Français</div>
+                    <div class="quote">«Il se posa sur un nuage De pluie et de neige, Se transforma en Khaan Sarakhaïdaane, La plus grande oudagane»</div>
+                    <div class="analysis-note"><span class="tooltip-trigger" title="Добавление 'de pluie et de neige' раскрывает стихию">✦ Добавление (экспликация)</span> · <span class="tooltip-trigger" title="Опущено 'черная туча', но компенсировано деталями">✦ Опущение цвета</span><br>Французский перевод конкретизирует природу облака, теряя эпитет «черная».</div>
+                </div>
+                <!-- 3. Трон крови -->
+                <div class="trans-card">
+                    <div class="lang-badge">🍂 Якутский</div>
+                    <div class="quote">«Хатан дыбар саҥалаах, Хара хаан олбохтоох Хаан Сарахайдаан Улуу удаҕан дьаалы буола охсон»</div>
+                    <div class="lang-badge">🇷🇺 Русский</div>
+                    <div class="quote">«На крови черной восседающей, Туман морозный выдыхающей»</div>
+                    <div class="lang-badge">🇫🇷 Français</div>
+                    <div class="quote">«Avec sa respiration de brouillard, Ayant pour assise un trône sanglant»</div>
+                    <div class="analysis-note"><span class="tooltip-trigger" title="В оригинале 'Хара хаан' (черная кровь) - опущено">✦ Опущение (черная кровь)</span> · <span class="tooltip-trigger" title="'олбох' (сиденье) -> 'trône' (трон), амплификация величия">✦ Генерализация + амплификация</span><br>Исчезает зловещий оттенок «черной крови», но появляется королевский трон.</div>
+                </div>
+                <!-- 4. Одеяние -->
+                <div class="trans-card">
+                    <div class="lang-badge">🍂 Якутский</div>
+                    <div class="quote">«Айыылаах-харалаах Алдьархайдаах аллараа дайды Ап чалайаха Бытырыыстаах таҥаһын Быакаччы кэтэн намылытан»</div>
+                    <div class="lang-badge">🇷🇺 Русский</div>
+                    <div class="quote">«В колдовские одежды облаченной, В бахроме из слизи нижнего мира, Все волшебства бедовые впитавшей»</div>
+                    <div class="lang-badge">🇫🇷 Français</div>
+                    <div class="quote">«Une longue robe Aux franges de mucus Imprégnée de péchés affreux Du Monde d'en Bas Moulait son corps»</div>
+                    <div class="analysis-note"><span class="tooltip-trigger" title="'колдовские одежды' -> 'une longue robe' (конкретизация)">✦ Генерализация / конкретизация</span> · <span class="tooltip-trigger" title="усиление 'péchés affreux du Monde d'en Bas'">✦ Экспликация (усиление грехами)</span><br>Русский сохраняет магию, французский добавляет длину платья и «грехи Нижнего мира».</div>
+                </div>
+            </div>
+            <div style="background:#0f0202; padding:1.2rem; border-radius: 2rem; margin-top: 1rem;">
+                <p style="font-style:italic;">«Ворон, прилетевший с севера, несёт в себе превращение. Каждый язык по-своему истолковывает кровавую суть.»</p>
+            </div>
+        </section>
+
+        <!-- Вывод аналитики -->
+        <section class="fade-scroll">
+            <h2 class="section-title">𐀔 Вывод: как меняется образ в переводе 𐀔</h2>
+            <div class="conclusion">
+                <p><strong>1. Конкретизация vs. Генерализация:</strong> Русский перевод тяготеет к сохранению архаики и цветовой символики («черная кровь», «ворон белоголовый»), тогда как французский выбирает визуальную осязаемость: <span class="tooltip-trigger" title="ex: tache blanche вместо tête blanche">пятно на голове</span>, длинное платье, трон. Это делает образ более доступным европейскому читателю, но приглушает мистическую черноту.</p>
+                <p><strong>2. Амплификация как компенсация:</strong> В якутском тексте лаконичные глаголы звукоподражания (<em>күпсүйэн</em>, <em>хааҕырҕаабытынан</em>) передают резкость. Французский язык вводит дополнительные обороты <em>«en un clin d’œil», «fendant l’air»</em>, воссоздавая динамику полёта и мощь крыльев. Русский язык ближе к буквализму, сохраняя эпический ритм.</p>
+                <p><strong>3. Образ крови и черноты:</strong> «Хара хаан» — черная кровь в якутском маркирует демоническую природу (абасы). В русском это сохранено. Во французском «sanglant» (кровавый) без эпитета «черный» лишает образ части зловещего колорита, зато усиливает величественность через «trône sanglant».</p>
+                <p><strong>4. Трансформация одежды:</strong> «Колдовские одежды» (рус.) — намёк на магию, французское «longue robe» (длинное платье) — конкретизация, но экспликация <em>«imprégnée de péchés affreux du Monde d'en Bas»</em> возвращает утраченную мистику, насыщая образ грехами нижнего мира.</p>
+                <p><strong>Итог:</strong> При переводе на русский язык акцент делается на сохранении мифологической цельности, тьмы и кровной связи с абасы. Французская версия стремится к <strong>эстетизации, живописности и динамике</strong>, иногда жертвуя этнической «чернотой», но обретая кинематографичную выразительность. Образ Хаан Сарахайдаан остаётся грозным и архаичным, но каждое переложение высвечивает разные грани: ритуальную мощь (рус.) или демоническую грандиозность (фр.).</p>
+            </div>
+        </section>
+
+        <!-- дополнительный блок: цитата -->
+        <section class="fade-scroll" style="text-align: center;">
+            <div style="border-left: none; font-size: 1.3rem; font-family: 'Cormorant Garamond'; background:#0f0404; padding: 2rem; border-radius: 64px;">
+                «Хаан — это не просто кровь. Это первородная сила, что течёт сквозь переводы, меняя обличья, но не теряя когтей.»
+            </div>
+        </section>
+        <footer>
+            погружение в образ • удаганка рода абасы • анализ переводческих трансформаций
+        </footer>
+    </div>
+
+    <script>
+        // Эффект следа за курсором
+        const cursor = document.querySelector('.cursor-trail');
+        if (cursor) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            document.addEventListener('mouseleave', () => {
+                cursor.style.opacity = '0';
+            });
+            document.addEventListener('mouseenter', () => {
+                cursor.style.opacity = '1';
+            });
+        }
+
+        // Анимация появления при скролле
+        const fadeElements = document.querySelectorAll('.fade-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Добавляем аудио контекст по желанию (тихий ветер, без авто-воспроизведения, но даём иконку если нужно? не добавляем авто-звук, только визуал)
+        // Но добавим подсказку звука: по клику на ворона можно воспроизвести карканье (по желанию)
+        const ravenSvg = document.querySelector('.raven-svg');
+        if (ravenSvg) {
+            ravenSvg.addEventListener('click', () => {
+                // Можно было бы добавить звук, но браузер требует жеста, для атмосферы оставим как легенду
+                const msg = document.createElement('div');
+                msg.innerText = '❝ Карр... Хаан... ❞';
+                msg.style.position = 'fixed';
+                msg.style.bottom = '20px';
+                msg.style.right = '20px';
+                msg.style.backgroundColor = '#2a0a0a';
+                msg.style.padding = '8px 16px';
+                msg.style.borderRadius = '40px';
+                msg.style.fontSize = '0.8rem';
+                msg.style.zIndex = '999';
+                msg.style.opacity = '0.9';
+                msg.style.border = '1px solid #a33';
+                document.body.appendChild(msg);
+                setTimeout(() => msg.remove(), 1500);
+            });
+        }
+
+        // Подсветка tooltip-trigger - просто стили, всё встроено
+        // добавим эффект тумана для текста при наведении на карточки переводов
+        const transCards = document.querySelectorAll('.trans-card');
+        transCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'scale(1.01)';
+                card.style.transition = '0.2s';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Для смены языков наглядность
+        console.log('Сайт "Кровь на крыле" — погружение в Хаан Сарахайдаан');
+    </script>
+</body>
+</html>
